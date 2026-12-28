@@ -546,18 +546,22 @@ def install_to_sd():
         print("SD card has no ports folder at %s – skipping install." % ports)
         return False
     dst = os.path.join(ports, "bibel")
-    old_state = None
-    st = os.path.join(dst, "state.conf")
-    if os.path.exists(st):
-        with open(st, "rb") as f:
-            old_state = f.read()
+    # Keep the user's existing reading state and Bible data file.
+    preserved = {}
+    for name in ("state.conf", "bible.dat"):
+        src = os.path.join(dst, name)
+        if os.path.exists(src):
+            with open(src, "rb") as f:
+                preserved[name] = f.read()
     if os.path.isdir(dst):
         shutil.rmtree(dst)
-    shutil.copytree(APP, dst, ignore=shutil.ignore_patterns(
-        "log.txt", "state.conf"))
-    if old_state is not None:
-        with open(os.path.join(dst, "state.conf"), "wb") as f:
-            f.write(old_state)
+    ignore = ["log.txt", "state.conf"]
+    if "bible.dat" in preserved:
+        ignore.append("bible.dat")
+    shutil.copytree(APP, dst, ignore=shutil.ignore_patterns(*ignore))
+    for name, data in preserved.items():
+        with open(os.path.join(dst, name), "wb") as f:
+            f.write(data)
     shutil.copy2(os.path.join(OUT, "Bibel.sh"),
                  os.path.join(ports, "Bibel.sh"))
     os.chmod(os.path.join(ports, "Bibel.sh"), 0o755)
