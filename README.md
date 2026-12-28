@@ -40,8 +40,8 @@ inside the repository in `.cache/`:
 
 | Translation | Where to locate it | Save as |
 |---|---|---|
-| **KJV** (King James Version) | <https://getbible.net/v2/kjv.json> | `.cache/kjv.json` |
-| **WEB** (World English Bible) | <https://getbible.net/v2/web.json> | `.cache/web.json` |
+| **KJV** (King James Version) | <https://api.getbible.net/v2/kjv.json> | `.cache/kjv.json` |
+| **WEB** (World English Bible) | <https://api.getbible.net/v2/web.json> | `.cache/web.json` |
 
 Other freely distributable translations in getbible v2 JSON format can also be
 placed in `.cache/` if you add them to `VERSIONS` in `tools/build.py`. Only use
