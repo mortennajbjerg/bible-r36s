@@ -1,0 +1,487 @@
+/* Bible for R36S – simple CSS that also works without JavaScript */
+
+html {
+  font-size: 18px;
+  background: #f6f1e7;
+}
+
+html.th-dark { background: #14130f; }
+html.th-sepia { background: #efe3cb; }
+
+body {
+  /* Recommended maximum line length (about 65 characters) regardless of
+     font size. Measured in ch, so the column grows with the font size. */
+  max-width: 65ch;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 0 10px 48px 10px;
+  font-family: "DejaVu Serif", Georgia, "Times New Roman", serif;
+  line-height: 1.55;
+  background: #f6f1e7;
+  color: #23201b;
+}
+
+/* ---------- colour themes ---------- */
+
+html.th-dark body {
+  background: #14130f;
+  color: #ddd7c9;
+}
+
+html.th-sepia body {
+  background: #efe3cb;
+  color: #33291c;
+}
+
+/* ---------- text sizes ---------- */
+
+html.fs-s { font-size: 15px; }
+html.fs-m { font-size: 18px; }
+html.fs-l { font-size: 22px; }
+html.fs-xl { font-size: 26px; }
+html.fs-xxl { font-size: 32px; }
+html.fs-3xl { font-size: 40px; }
+html.fs-4xl { font-size: 50px; }
+
+/* ---------- navigation bar ---------- */
+
+.navbar {
+  padding: 6px 0 6px 0;
+  border-bottom: 1px solid #d6cbb6;
+  white-space: normal;
+}
+
+html.th-dark .navbar {
+  border-bottom-color: #3a3830;
+}
+
+.navbar.bottom {
+  border-bottom: none;
+  border-top: 1px solid #d6cbb6;
+  margin-top: 24px;
+}
+
+html.th-dark .navbar.bottom {
+  border-top-color: #3a3830;
+}
+
+a.nav {
+  display: inline-block;
+  padding: 5px 9px;
+  margin: 2px 3px 2px 0;
+  border: 1px solid #d6cbb6;
+  border-radius: 5px;
+  text-decoration: none;
+  color: #6b4a26;
+  font-family: "DejaVu Sans", Helvetica, Arial, sans-serif;
+  font-size: 0.85rem;
+  background: #fbf7ee;
+}
+
+html.th-dark a.nav {
+  border-color: #3a3830;
+  color: #d8b98a;
+  background: #1d1b16;
+}
+
+a.nav.ver {
+  color: #2c5f3a;
+  font-weight: bold;
+}
+
+html.th-dark a.nav.ver {
+  color: #8fd0a0;
+}
+
+span.nav.where {
+  display: inline-block;
+  padding: 5px 4px;
+  font-family: "DejaVu Sans", Helvetica, Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #23201b;
+}
+
+html.th-dark span.nav.where {
+  color: #ddd7c9;
+}
+
+/* ---------- headings ---------- */
+
+h1 {
+  font-size: 1.5rem;
+  margin: 18px 0 2px 0;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 22px 0 6px 0;
+  font-family: "DejaVu Sans", Helvetica, Arial, sans-serif;
+  color: #6b4a26;
+}
+
+html.th-dark h2 {
+  color: #d8b98a;
+}
+
+p.sub {
+  margin: 0 0 16px 0;
+  font-family: "DejaVu Sans", Helvetica, Arial, sans-serif;
+  font-size: 0.8rem;
+  color: #7a705f;
+}
+
+/* ---------- verses ---------- */
+
+p.v {
+  margin: 0 0 7px 0;
+}
+
+span.vn {
+  font-size: 0.62rem;
+  vertical-align: super;
+  line-height: 0;
+  color: #a3722f;
+  font-family: "DejaVu Sans", Helvetica, Arial, sans-serif;
+  margin-right: 4px;
+}
+
+html.th-dark span.vn {
+  color: #c9a05e;
+}
+
+/* ---------- lists (books and chapters) ---------- */
+
+ul.books {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+ul.books li {
+  border-bottom: 1px solid #e2d9c8;
+  padding: 10px 0;
+  font-family: "DejaVu Sans", Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+}
+
+html.th-dark ul.books li {
+  border-bottom-color: #2c2a24;
+}
+
+ul.books a {
+  text-decoration: none;
+  color: #23201b;
+  font-weight: bold;
+}
+
+html.th-dark ul.books a {
+  color: #ddd7c9;
+}
+
+span.count {
+  color: #8a806d;
+  font-size: 0.75rem;
+  margin-left: 6px;
+  font-weight: normal;
+}
+
+ul.chgrid {
+  list-style: none;
+  margin: 10px 0 0 0;
+  padding: 0;
+}
+
+ul.chgrid li {
+  display: inline-block;
+  margin: 0 2px 2px 0;
+}
+
+ul.chgrid a {
+  display: inline-block;
+  min-width: 2.1rem;
+  padding: 6px 4px;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid #d6cbb6;
+  border-radius: 5px;
+  color: #6b4a26;
+  font-family: "DejaVu Sans", Helvetica, Arial, sans-serif;
+  font-size: 0.85rem;
+  background: #fbf7ee;
+}
+
+html.th-dark ul.chgrid a {
+  border-color: #3a3830;
+  color: #d8b98a;
+  background: #1d1b16;
+}
+
+/* ---------- version picker on the front page ---------- */
+
+ul.versions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+ul.versions li {
+  border: 1px solid #d6cbb6;
+  border-radius: 6px;
+  margin: 0 0 8px 0;
+  padding: 0;
+  background: #fbf7ee;
+}
+
+html.th-dark ul.versions li {
+  border-color: #3a3830;
+  background: #1d1b16;
+}
+
+ul.versions a {
+  display: block;
+  padding: 11px 12px;
+  text-decoration: none;
+  color: #23201b;
+  font-family: "DejaVu Sans", Helvetica, Arial, sans-serif;
+}
+
+html.th-dark ul.versions a {
+  color: #ddd7c9;
+}
+
+ul.versions strong {
+  font-size: 1rem;
+}
+
+ul.versions em {
+  display: block;
+  font-style: normal;
+  font-size: 0.75rem;
+  color: #7a705f;
+  margin-top: 3px;
+}
+
+a.big {
+  display: block;
+  padding: 14px 12px;
+  margin: 0 0 12px 0;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 6px;
+  background: #6b4a26;
+  color: #fdfaf3;
+  font-family: "DejaVu Sans", Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+html.th-dark a.big {
+  background: #c9a05e;
+  color: #14130f;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #d6cbb6;
+  margin: 22px 0;
+}
+
+html.th-dark hr {
+  border-top-color: #3a3830;
+}
+
+p.foot {
+  font-family: "DejaVu Sans", Helvetica, Arial, sans-serif;
+  font-size: 0.72rem;
+  color: #8a806d;
+  margin-top: 26px;
+}
+
+p.foot a {
+  color: #8a806d;
+}
+
+/* hidden when JS is active so the note does not crowd small screens */
+html.js-ok #jsnote { display: none; }
+
+/* ---------- catppuccin latte ---------- */
+
+html.th-latte { background: #eff1f5; }
+
+html.th-latte body {
+  background: #eff1f5;
+  color: #4c4f69;
+}
+
+html.th-latte .navbar { border-bottom-color: #bcc0cc; }
+html.th-latte .navbar.bottom { border-top-color: #bcc0cc; }
+
+html.th-latte a.nav {
+  border-color: #bcc0cc;
+  color: #1e66f5;
+  background: #e6e9ef;
+}
+
+html.th-latte a.nav.ver { color: #40a02b; }
+html.th-latte span.nav.where { color: #4c4f69; }
+html.th-latte h2 { color: #1e66f5; }
+html.th-latte span.vn { color: #8839ef; }
+html.th-latte ul.books li { border-bottom-color: #bcc0cc; }
+html.th-latte ul.books a { color: #4c4f69; }
+html.th-latte ul.chgrid a {
+  border-color: #bcc0cc;
+  color: #1e66f5;
+  background: #e6e9ef;
+}
+html.th-latte ul.versions li {
+  border-color: #bcc0cc;
+  background: #e6e9ef;
+}
+html.th-latte ul.versions a { color: #4c4f69; }
+html.th-latte a.big {
+  background: #1e66f5;
+  color: #eff1f5;
+}
+html.th-latte hr { border-top-color: #bcc0cc; }
+html.th-latte p.sub,
+html.th-latte p.foot,
+html.th-latte span.count,
+html.th-latte ul.versions em { color: #6c6f85; }
+html.th-latte p.foot a { color: #6c6f85; }
+
+/* ---------- catppuccin frappe ---------- */
+
+html.th-frappe { background: #303446; }
+
+html.th-frappe body {
+  background: #303446;
+  color: #c6d0f5;
+}
+
+html.th-frappe .navbar { border-bottom-color: #51576d; }
+html.th-frappe .navbar.bottom { border-top-color: #51576d; }
+
+html.th-frappe a.nav {
+  border-color: #51576d;
+  color: #8caaee;
+  background: #292c3c;
+}
+
+html.th-frappe a.nav.ver { color: #a6d189; }
+html.th-frappe span.nav.where { color: #c6d0f5; }
+html.th-frappe h2 { color: #8caaee; }
+html.th-frappe span.vn { color: #ca9ee6; }
+html.th-frappe ul.books li { border-bottom-color: #51576d; }
+html.th-frappe ul.books a { color: #c6d0f5; }
+html.th-frappe ul.chgrid a {
+  border-color: #51576d;
+  color: #8caaee;
+  background: #292c3c;
+}
+html.th-frappe ul.versions li {
+  border-color: #51576d;
+  background: #292c3c;
+}
+html.th-frappe ul.versions a { color: #c6d0f5; }
+html.th-frappe a.big {
+  background: #8caaee;
+  color: #303446;
+}
+html.th-frappe hr { border-top-color: #51576d; }
+html.th-frappe p.sub,
+html.th-frappe p.foot,
+html.th-frappe span.count,
+html.th-frappe ul.versions em { color: #a5adce; }
+html.th-frappe p.foot a { color: #a5adce; }
+
+/* ---------- catppuccin macchiato ---------- */
+
+html.th-macchiato { background: #24273a; }
+
+html.th-macchiato body {
+  background: #24273a;
+  color: #cad3f5;
+}
+
+html.th-macchiato .navbar { border-bottom-color: #5b6078; }
+html.th-macchiato .navbar.bottom { border-top-color: #5b6078; }
+
+html.th-macchiato a.nav {
+  border-color: #5b6078;
+  color: #8aadf4;
+  background: #1e2030;
+}
+
+html.th-macchiato a.nav.ver { color: #a6da95; }
+html.th-macchiato span.nav.where { color: #cad3f5; }
+html.th-macchiato h2 { color: #8aadf4; }
+html.th-macchiato span.vn { color: #c6a0f6; }
+html.th-macchiato ul.books li { border-bottom-color: #5b6078; }
+html.th-macchiato ul.books a { color: #cad3f5; }
+html.th-macchiato ul.chgrid a {
+  border-color: #5b6078;
+  color: #8aadf4;
+  background: #1e2030;
+}
+html.th-macchiato ul.versions li {
+  border-color: #5b6078;
+  background: #1e2030;
+}
+html.th-macchiato ul.versions a { color: #cad3f5; }
+html.th-macchiato a.big {
+  background: #8aadf4;
+  color: #24273a;
+}
+html.th-macchiato hr { border-top-color: #5b6078; }
+html.th-macchiato p.sub,
+html.th-macchiato p.foot,
+html.th-macchiato span.count,
+html.th-macchiato ul.versions em { color: #a5adcb; }
+html.th-macchiato p.foot a { color: #a5adcb; }
+
+/* ---------- catppuccin mocha ---------- */
+
+html.th-mocha { background: #1e1e2e; }
+
+html.th-mocha body {
+  background: #1e1e2e;
+  color: #cdd6f4;
+}
+
+html.th-mocha .navbar { border-bottom-color: #45475a; }
+html.th-mocha .navbar.bottom { border-top-color: #45475a; }
+
+html.th-mocha a.nav {
+  border-color: #45475a;
+  color: #89b4fa;
+  background: #181825;
+}
+
+html.th-mocha a.nav.ver { color: #a6e3a1; }
+html.th-mocha span.nav.where { color: #cdd6f4; }
+html.th-mocha h2 { color: #89b4fa; }
+html.th-mocha span.vn { color: #cba6f7; }
+html.th-mocha ul.books li { border-bottom-color: #45475a; }
+html.th-mocha ul.books a { color: #cdd6f4; }
+html.th-mocha ul.chgrid a {
+  border-color: #45475a;
+  color: #89b4fa;
+  background: #181825;
+}
+html.th-mocha ul.versions li {
+  border-color: #45475a;
+  background: #181825;
+}
+html.th-mocha ul.versions a { color: #cdd6f4; }
+html.th-mocha a.big {
+  background: #89b4fa;
+  color: #1e1e2e;
+}
+html.th-mocha hr { border-top-color: #45475a; }
+html.th-mocha p.sub,
+html.th-mocha p.foot,
+html.th-mocha span.count,
+html.th-mocha ul.versions em { color: #a6adc8; }
+html.th-mocha p.foot a { color: #a6adc8; }

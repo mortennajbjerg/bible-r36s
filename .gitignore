@@ -1,0 +1,14 @@
+# Local cache and build outputs (may contain downloaded Bible texts)
+.cache/
+dist/
+
+# Never commit downloaded or generated Bible data files
+bible.dat
+*.epub
+state.conf
+log.txt
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.DS_Store
